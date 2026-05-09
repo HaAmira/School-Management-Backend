@@ -1,0 +1,95 @@
+{
+	"info": {
+		"_postman_id": "b9f2d1e5-7c98-4b71-b8f2-e5c9b7410c55",
+		"name": "School Management API",
+		"description": "API collection for managing schools and retrieving them sorted by proximity.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Add School",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Greenwood High School\",\n    \"address\": \"123 Park Avenue, NY\",\n    \"latitude\": 40.712776,\n    \"longitude\": -74.005974\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/addSchool",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"addSchool"
+					]
+				},
+				"description": "Adds a new school to the database. Requires `name`, `address`, `latitude`, and `longitude`."
+			},
+			"response": []
+		},
+		{
+			"name": "List Schools",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/listSchools?latitude=40.7128&longitude=-74.0060",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"listSchools"
+					],
+					"query": [
+						{
+							"key": "latitude",
+							"value": "40.7128",
+							"description": "User's latitude"
+						},
+						{
+							"key": "longitude",
+							"value": "-74.0060",
+							"description": "User's longitude"
+						}
+					]
+				},
+				"description": "Fetches all schools sorted by proximity to the provided `latitude` and `longitude`."
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
